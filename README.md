@@ -6,4 +6,4 @@ A collection of tools and calculators for Zwift cyclists.
 
 Power calculator based on gradient, rider weight and RoboPacer dynamic pacing.
 
-[Open Dynamic Watt](Dynamic_Watt.html)
+[Open Dynamic Watt](https://ninasandin86-hash.github.io/zwift-tools/Dynamic_Watt.html)
