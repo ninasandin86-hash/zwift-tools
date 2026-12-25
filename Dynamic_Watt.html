@@ -25,6 +25,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline
 .big{font-size:clamp(36px,10vw,50px);font-weight:800;line-height:1.1;letter-spacing:-.055em}
 .big small{font-size:.42em;color:var(--muted);font-weight:600;letter-spacing:0}
 .step{font:inherit;font-size:31px;line-height:1;font-weight:500;display:grid;place-items:center;width:52px;height:52px;flex-shrink:0;border-radius:13px;border:1px solid #464d57;color:var(--text);background:#333842;cursor:pointer;touch-action:manipulation}
+.step.pacer-main{color:#93b9e8}
 .step:active{background:#505660;transform:scale(.97)}
 .step:disabled{opacity:.35}
 .metrics{border-top:1px solid #3b4149;display:grid;grid-template-columns:1fr 1fr;margin-top:6px;padding-top:5px;text-align:center}
@@ -33,7 +34,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline
 .pacer{color:#93b9e8}
 .pacer-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:3px}
 .pacer-controls .metric{margin-top:0}
-.pacer-step{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;padding:0;border:1px solid #464d57;border-radius:7px;background:#383e48;color:#93b9e8;font:inherit;font-size:23px;font-weight:600;line-height:1;cursor:pointer;touch-action:manipulation}
+.pacer-step{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;padding:0;border:1px solid #464d57;border-radius:7px;background:#383e48;color:var(--text);font:inherit;font-size:23px;font-weight:600;line-height:1;cursor:pointer;touch-action:manipulation}
 .pacer-step:active{background:#505660;transform:scale(.97)}
 .pacer-step:disabled{opacity:.35}
 .metrics>div:first-child .metric{min-height:32px;display:grid;place-items:center}
@@ -66,15 +67,15 @@ details p{margin:8px 0 0}
 <label class="weight"><input id="weight" type="number" min="1" max="300" step="0.1" inputmode="decimal" aria-label="Rider weight in kilograms" value="63"><span>Rider weight (kg)</span></label>
 </header>
 <p class="description">Zwift power calculator based on gradient, rider weight and RoboPacer dynamic pacing.</p>
-<section class="settings" aria-label="Base power">
+<section class="settings" aria-label="RoboPacer and base power">
 <div class="power">
-<button class="step" id="minus" aria-label="Decrease base power by 5 watts">−</button>
-<div class="power-value"><div class="eyebrow">BASE POWER</div><div class="big"><span id="base">120</span> <small>W</small></div></div>
-<button class="step" id="plus" aria-label="Increase base power by 5 watts">+</button>
+<button class="step pacer-main" id="pacer-minus" aria-label="Decrease RoboPacer reference to previous tenth">−</button>
+<div class="power-value"><div class="eyebrow" title="Weight-adjusted equivalent RoboPacer power">ROBOPACER REF.</div><div class="big pacer"><span id="pacer">2.00</span> <small>W/kg</small></div></div>
+<button class="step pacer-main" id="pacer-plus" aria-label="Increase RoboPacer reference to next tenth">+</button>
 </div>
 <div class="metrics">
-<div><div class="eyebrow">YOUR W/KG</div><div class="metric" id="own">1.90</div></div>
-<div><div class="eyebrow" title="Weight-adjusted equivalent RoboPacer power">ROBOPACER REF. W/KG</div><div class="pacer-controls"><button class="pacer-step" id="pacer-minus" aria-label="Decrease RoboPacer reference to previous tenth">−</button><div class="metric pacer" id="pacer">1.87</div><button class="pacer-step" id="pacer-plus" aria-label="Increase RoboPacer reference to next tenth">+</button></div></div>
+<div><div class="eyebrow">YOUR W/KG</div><div class="metric" id="own">2.03</div></div>
+<div><div class="eyebrow">BASE POWER (W)</div><div class="pacer-controls"><button class="pacer-step" id="minus" aria-label="Decrease base power by 1 watt">−</button><div class="metric" id="base">128</div><button class="pacer-step" id="plus" aria-label="Increase base power by 1 watt">+</button></div></div>
 </div>
 </section>
 <table aria-label="Recommended power by gradient">
@@ -84,7 +85,7 @@ details p{margin:8px 0 0}
 </table>
 <div class="footer"><button id="awake" class="awake" aria-pressed="false" hidden>Keep screen awake</button></div>
 <div id="awake-status" role="status" hidden></div>
-<details><summary>About the calculation</summary><p>The base power buttons change power in 5 W increments. RoboPacer buttons select the next or previous tenth of a W/kg and calculate base power rounded to the nearest watt. The selected RoboPacer reference is shown to two decimal places. Recommended power is rounded to the nearest watt. The model applies +10%, +8%, +6%, +3%, 0%, −6%, −12%, −20% and −20% at the gradients shown. The +4% value is interpolated. For gradients steeper than ±6%, use the outermost row. The RoboPacer reference is an estimated equivalent power (W/kg). It assumes a 75 kg rider and an 8 kg bike for both riders, matching power per kilogram of total weight. This does not predict exact speed.</p></details>
+<details><summary>About the calculation</summary><p>The base power buttons change power in 1 W increments. RoboPacer buttons select the next or previous tenth of a W/kg and calculate base power rounded to the nearest watt. The selected RoboPacer reference is shown to two decimal places. Recommended power is rounded to the nearest watt. The model applies +10%, +8%, +6%, +3%, 0%, −6%, −12%, −20% and −20% at the gradients shown. The +4% value is interpolated. For gradients steeper than ±6%, use the outermost row. The RoboPacer reference is an estimated equivalent power (W/kg). It assumes a 75 kg rider and an 8 kg bike for both riders, matching power per kilogram of total weight. This does not predict exact speed.</p></details>
 </main>
 <script>
 "use strict";
@@ -92,7 +93,7 @@ const profile=[{grade:6,factor:1.10},{grade:4,factor:1.08},{grade:2,factor:1.06}
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 const format=v=>v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const byId=id=>document.getElementById(id);
-let settings={weight:63,base:120,pacerTarget:null};
+let settings={weight:63,base:Math.round(2.0*75*(63+8)/83),pacerTarget:2.0};
 try{const saved=JSON.parse(localStorage.getItem("dynamic-watt-v1")||"null");if(saved&&Number.isFinite(saved.weight)&&Number.isFinite(saved.base)){settings={weight:clamp(saved.weight,1,300),base:clamp(Math.round(saved.base),30,600),pacerTarget:null};if(Number.isFinite(saved.pacerTarget)&&Math.abs(Math.round(saved.pacerTarget*10)-saved.pacerTarget*10)<1e-8&&Math.round(saved.pacerTarget*75*(settings.weight+8)/83)===settings.base){settings.pacerTarget=saved.pacerTarget}}}catch{}
 const weight=byId("weight"),rows=byId("rows"),minus=byId("minus"),plus=byId("plus"),pacerMinus=byId("pacer-minus"),pacerPlus=byId("pacer-plus");
 weight.value=settings.weight;
@@ -110,7 +111,7 @@ function render(){
  rows.innerHTML=result.targets.map(({grade,watts,ratio})=>'<tr class="'+(grade>0?'up':grade<0?'down':'flat')+'"><th scope="row">'+(grade>0?'+'+grade:grade<0?'−'+Math.abs(grade):'0')+' %</th><td>'+watts+' <small>W</small></td><td>'+format(ratio)+'</td></tr>').join("");
 }
 function step(n){settings.base=clamp(settings.base+n,30,600);settings.pacerTarget=null;save();render()}
-minus.addEventListener("click",()=>step(-5));plus.addEventListener("click",()=>step(5));
+minus.addEventListener("click",()=>step(-1));plus.addEventListener("click",()=>step(1));
 pacerMinus.addEventListener("click",()=>stepPacer(-1));pacerPlus.addEventListener("click",()=>stepPacer(1));
 weight.addEventListener("input",()=>{const v=weight.valueAsNumber;if(Number.isFinite(v)&&v>=1&&v<=300&&v!==settings.weight){settings.weight=v;settings.pacerTarget=null;save();render()}});
 weight.addEventListener("change",()=>{const v=weight.valueAsNumber;if(Number.isFinite(v)&&clamp(v,1,300)!==settings.weight){settings.weight=clamp(v,1,300);settings.pacerTarget=null}weight.value=settings.weight;save();render()});
