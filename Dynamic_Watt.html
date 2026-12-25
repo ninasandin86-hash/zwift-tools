@@ -10,15 +10,15 @@
 :root{color-scheme:dark;--bg:#111316;--panel:#202329;--muted:#aeb6c4;--orange:#ffb36b;--blue:#8bc9f5;--text:#f7f8fa}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
-main{width:min(100%,520px);margin:auto;padding:clamp(8px,1.5dvh,15px) 12px max(8px,env(safe-area-inset-bottom));display:grid;gap:clamp(5px,1dvh,9px)}
+main{width:min(100%,520px);margin:auto;padding:clamp(7px,1dvh,10px) 12px max(8px,env(safe-area-inset-bottom));display:grid;gap:clamp(5px,.8dvh,7px)}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 h1{font-size:clamp(16px,4.6vw,23px);font-weight:850;margin:0;letter-spacing:-.04em;white-space:nowrap}
 h1 span{color:var(--orange);margin-right:7px;font-size:1.04em}
-.weight{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:12px;white-space:nowrap;flex:0 0 105px}.description{font-size:13px;color:var(--muted);line-height:1.35;margin:0}
+.weight{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:12px;white-space:nowrap;flex:0 0 105px}.description{font-size:13px;color:var(--muted);line-height:1.25;margin:0}
 input{width:105px;height:48px;background:var(--panel);border:1px solid #444a54;border-radius:9px;color:var(--text);font:inherit;font-weight:700;font-size:23px;text-align:center;padding:5px 8px;appearance:textfield}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}
 button:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
-.settings{background:var(--panel);border:1px solid #30343c;border-radius:17px;padding:9px 13px 8px}
+.settings{background:var(--panel);border:1px solid #30343c;border-radius:17px;padding:7px 13px 6px}
 .power{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .power-value{text-align:center}
 .eyebrow{font-size:12px;letter-spacing:.065em;font-weight:700;color:var(--muted)}
@@ -27,25 +27,25 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline
 .step{font:inherit;font-size:31px;line-height:1;font-weight:500;display:grid;place-items:center;width:52px;height:52px;flex-shrink:0;border-radius:13px;border:1px solid #464d57;color:var(--text);background:#333842;cursor:pointer;touch-action:manipulation}
 .step:active{background:#505660;transform:scale(.97)}
 .step:disabled{opacity:.35}
-.metrics{border-top:1px solid #3b4149;display:grid;grid-template-columns:1fr 1fr;margin-top:7px;padding-top:6px;text-align:center}
+.metrics{border-top:1px solid #3b4149;display:grid;grid-template-columns:1fr 1fr;margin-top:6px;padding-top:5px;text-align:center}
 .metrics>div+div{border-left:1px solid #3b4149}
 .metric{font-weight:750;font-size:23px;line-height:1.1;margin-top:3px}
 .pacer{color:#93b9e8}
 table{width:100%;border-collapse:separate;border-spacing:0 3px;table-layout:fixed}
 thead th{text-align:left;color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.035em;padding:0 12px 3px}
-thead th:nth-child(2){text-align:center}
+thead th:nth-child(2){text-align:center;padding-left:4px;padding-right:4px;white-space:nowrap}
 thead th:last-child{text-align:right}
 tbody tr{--row:#25201b;--accent:var(--orange);background:var(--row)}
 tbody tr.flat{--row:#353a42;--accent:#fff}
 tbody tr.down{--row:#192630;--accent:var(--blue)}
-tbody th,tbody td{padding:1px 12px;height:clamp(34px,calc((100dvh - 332px)/9),49px)}
+tbody th,tbody td{padding:1px 12px;height:clamp(34px,calc((100dvh - 325px)/9),46px)}
 tbody th{text-align:left;font-size:20px;font-weight:740;color:var(--accent);border-radius:8px 0 0 8px;white-space:nowrap}
 tbody td:nth-child(2){text-align:center;font-size:26px;font-weight:820;letter-spacing:-.04em;white-space:nowrap}
 tbody td:nth-child(2) small{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
 tbody td:last-child{text-align:right;font-size:17px;color:var(--muted);border-radius:0 8px 8px 0}
-.footer{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;line-height:1.2}.footer span{flex:1}
-.awake{background:transparent;color:var(--muted);border:1px solid #3b4149;min-height:34px;border-radius:8px;padding:5px 8px;font:inherit;cursor:pointer;white-space:nowrap}
-.awake[aria-pressed=true]{color:#a7e8ba;border-color:#528767}
+.footer{display:flex;align-items:center;justify-content:center;line-height:1.2}.footer:has(button[hidden]){display:none}
+.awake{width:100%;background:#272c34;color:var(--text);border:1px solid #444d59;min-height:42px;border-radius:9px;padding:7px 12px;font:inherit;font-size:14px;font-weight:650;cursor:pointer;white-space:nowrap}
+.awake[aria-pressed=true]{background:#253a30;color:#a7e8ba;border-color:#528767}
 details{color:var(--muted);font-size:13px;line-height:1.5}
 summary{cursor:pointer}
 details p{margin:8px 0 0}
@@ -68,17 +68,17 @@ details p{margin:8px 0 0}
 </div>
 <div class="metrics">
 <div><div class="eyebrow">YOUR W/KG</div><div class="metric" id="own">1.90</div></div>
-<div><div class="eyebrow">ROBOPACER W/KG</div><div class="metric pacer" id="pacer">1.87</div></div>
+<div><div class="eyebrow" title="Weight-adjusted equivalent RoboPacer power">ROBOPACER REF. W/KG</div><div class="metric pacer" id="pacer">1.87</div></div>
 </div>
 </section>
 <table aria-label="Recommended power by gradient">
 <colgroup><col style="width:32%"><col style="width:39%"><col style="width:29%"></colgroup>
-<thead><tr><th scope="col">GRADIENT</th><th scope="col">POWER</th><th scope="col">W/KG</th></tr></thead>
+<thead><tr><th scope="col">GRADIENT</th><th scope="col">TARGET POWER</th><th scope="col">W/KG</th></tr></thead>
 <tbody id="rows"></tbody>
 </table>
-<div class="footer"><span>Dynamic Pacing · Weight-adjusted RoboPacer</span><button id="awake" class="awake" aria-pressed="false" hidden>Keep screen awake</button></div>
+<div class="footer"><button id="awake" class="awake" aria-pressed="false" hidden>Keep screen awake</button></div>
 <div id="awake-status" role="status" hidden></div>
-<details><summary>About the calculation</summary><p>Base power changes in 5 W increments. Recommended power is rounded to the nearest watt. The model applies +10%, +8%, +6%, +3%, 0%, −6%, −12%, −20% and −20% at the gradients shown. The +4% value is interpolated. For gradients steeper than ±6%, use the outermost row. The RoboPacer reference assumes a 75 kg rider and an 8 kg bike for both riders, matching power per kilogram of total weight. This does not predict exact speed.</p></details>
+<details><summary>About the calculation</summary><p>Base power changes in 5 W increments. Recommended power is rounded to the nearest watt. The model applies +10%, +8%, +6%, +3%, 0%, −6%, −12%, −20% and −20% at the gradients shown. The +4% value is interpolated. For gradients steeper than ±6%, use the outermost row. The RoboPacer reference is an estimated equivalent power (W/kg). It assumes a 75 kg rider and an 8 kg bike for both riders, matching power per kilogram of total weight. This does not predict exact speed.</p></details>
 </main>
 <script>
 "use strict";
