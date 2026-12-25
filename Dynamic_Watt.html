@@ -86,7 +86,7 @@ details p{margin:8px 0 0}
 </table>
 <div class="footer"><button id="awake" class="awake" aria-pressed="false" hidden>Keep screen awake</button></div>
 <div id="awake-status" role="status" hidden></div>
-<details><summary>About the calculation</summary><p>The RoboPacer buttons select a pace from 0.8 to 4.2 W/kg in steps of 0.1. Base power is initially matched by total weight using a 75 kg RoboPacer and an 8 kg bike for both riders. Adjust base power in 1 W steps to calibrate your effort on flat terrain without changing your selected RoboPacer. The adjustment resets when pace or rider weight changes. The model applies +10%, +8%, +6%, +3%, 0%, −6%, −12%, −20% and −20% at the gradients shown; +4% is interpolated, and −6% assumes the reduction remains capped. For steeper gradients use the outermost row. The additional personal adjustment is scaled by the cube of the ratio of estimated RoboPacer speed to estimated flat speed. Speed is estimated from gravity, rolling resistance and aerodynamic drag, using a total RoboPacer mass of 83 kg, rolling resistance coefficient 0.004, effective CdA 0.25 m² and air density 1.225 kg/m³. Power targets are rounded to whole watts and cannot be negative. This is a simplified physics model, not Zwift’s exact speed or draft simulation. Draft varies with position, equipment and group speed.</p></details>
+<details><summary>About the calculation</summary><p>The RoboPacer buttons select a pace from 0.8 to 4.2 W/kg in steps of 0.1. Base power is initially matched by total weight using a 75 kg RoboPacer and an 8 kg bike for both riders. Adjust base power in 1 W steps to calibrate your effort on flat terrain without changing your selected RoboPacer. The adjustment resets when pace or rider weight changes. The model applies +10%, +8%, +6%, +3%, 0%, −6%, −12%, −20% and −20% at the gradients shown; +4% is interpolated, and −6% assumes the reduction remains capped. For steeper gradients use the outermost row. Uphill, the additional personal adjustment is scaled by the cube of the ratio of estimated RoboPacer speed to estimated flat speed. On flat terrain the target is your calibrated base power. Downhill, the target is your calibrated base power multiplied by the dynamic pacing factor. Speed is estimated from gravity, rolling resistance and aerodynamic drag, using a total RoboPacer mass of 83 kg, rolling resistance coefficient 0.004, effective CdA 0.25 m² and air density 1.225 kg/m³. Power targets are rounded to whole watts and cannot be negative. This is a simplified physics model, not Zwift’s exact speed or draft simulation. Draft varies with position, equipment and group speed.</p></details>
 </main>
 <script>
 "use strict";
@@ -122,7 +122,7 @@ function calculate(base,mass,pacer){
  const nominal=nominalPower(pacer,mass),adjustment=base-nominal,flatSpeed=paceSpeed(pacer,0,1);
  return {own:base/mass,pacer,nominal,adjustment,targets:profile.map(({grade,factor})=>{
   const speed=paceSpeed(pacer,grade,factor);
-  const watts=Math.max(0,Math.round(nominal*factor+adjustment*(speed/flatSpeed)**3));
+  const watts=Math.max(0,Math.round(grade<0?base*factor:nominal*factor+adjustment*(speed/flatSpeed)**3));
   return {grade,watts,ratio:watts/mass};
  })};
 }
